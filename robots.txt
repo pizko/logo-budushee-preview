@@ -1,2 +1,6 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /send.php
+Disallow: /thankyou.html
+
+Sitemap: https://xn----btbegfa0byab6cb6e.xn--p1ai/sitemap.xml
