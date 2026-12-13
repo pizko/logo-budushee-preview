@@ -72,8 +72,8 @@ main>section{padding-block:clamp(56px,8vw,110px)}
 .mnav[hidden]{display:none}
 .mnav a:not(.btn){padding:12px 10px;font-weight:600;text-decoration:none;border-radius:12px}
 .mnav .btn{margin-top:6px}
-@media (max-width:1180px){.nav a{padding:9px 8px;font-size:14px}.hdr-phone{display:none}}
-@media (max-width:1020px){.nav,.hdr-call{display:none}.burger{display:grid}}
+@media (max-width:1240px){.nav a{padding:9px 8px;font-size:14px}.hdr-phone{display:none}}
+@media (max-width:1100px){.nav,.hdr-call{display:none}.burger{display:grid}}
 
 /* ——— 1. сцена ——— */
 .hero{padding-top:clamp(28px,4vw,56px)!important;padding-bottom:clamp(40px,5vw,70px)!important}
@@ -300,12 +300,12 @@ main>section{padding-block:clamp(56px,8vw,110px)}
 .ftr-letters span{display:grid;place-items:center;width:34px;height:34px;font:900 20px/1 var(--head);color:#fff;border-radius:46% 54% 50% 50%/54% 46% 54% 46%;background:var(--lav-d) var(--grain);box-shadow:inset 0 -3px 2px rgba(0,0,0,.14)}
 .ftr-letters span:nth-child(2n){background-color:var(--peach);transform:rotate(6deg) translateY(2px)}.ftr-letters span:nth-child(3n){background-color:var(--mint);transform:rotate(-5deg)}.ftr-letters span:nth-child(4){background-color:var(--sun);color:var(--plum)}
 .ftr-links{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
-@media (min-width:1021px){.ftr{padding-bottom:48px}}
+@media (min-width:1101px){.ftr{padding-bottom:48px}}
 
 /* ——— нижняя панель на телефоне ——— */
 .dock{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;display:none;grid-template-columns:1fr 1.4fr;gap:8px;padding:8px;
   background:var(--paper) var(--grain);border-radius:22px;box-shadow:0 2px 0 #EADFD0,0 14px 28px -10px rgba(56,45,73,.55)}
-@media (max-width:1020px){.dock{display:grid}}
+@media (max-width:1100px){.dock{display:grid}}
 
 /* ——— появление: один раз, покадрово ——— */
 @media (prefers-reduced-motion:no-preference){
