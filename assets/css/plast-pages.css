@@ -1,0 +1,98 @@
+/* Внутренние страницы — тот же пластилиновый мир, что на главной (экспериментальная версия).
+   Подключается последним и перекрывает content-pages.css и встроенные стили новостей. */
+:root{
+  --milk:#FFF8F0;--paper:#FFFDF8;--plum:#382D49;--plum-edge:#251C33;--ink:#382D49;--ink-2:#5E5470;
+  --lav:#D8C8F6;--lav-d:#BBA5E8;--mint:#A8DCC2;--sun:#F5D477;--peach:#F3AD91;--sky:#B9DDF5;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .17 0 0 0 0 .29 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --thumb:repeating-radial-gradient(ellipse 60% 48% at 50% 50%,rgba(56,45,73,.05) 0 1px,transparent 1.6px 4.2px);
+  --lift:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -3px 2px rgba(56,45,73,.10),0 1px 0 rgba(56,45,73,.10),0 12px 16px -12px rgba(56,45,73,.45);
+  --head:"Nunito","Golos Text",system-ui,sans-serif;--text:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif
+}
+html body{background:var(--milk) var(--grain);color:var(--ink);font:400 17px/1.65 var(--text);-webkit-font-smoothing:antialiased}
+html body h1,html body h2,html body h3{font-family:var(--head);font-weight:900;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+html body h3{font-weight:800}
+html body .container{width:min(1040px,calc(100% - 32px))}
+html body a{color:inherit}
+html body :focus-visible{outline:3px solid #6A4FC2;outline-offset:3px}
+
+/* шапка — вывеска */
+html body header{position:sticky;top:0;z-index:20;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:10px 0 0}
+html body header .top{min-height:64px;background:var(--paper) var(--grain);border-radius:22px 26px 20px 28px/26px 20px 28px 22px;padding:0 8px 0 12px;
+  box-shadow:0 3px 0 #EADFD0,0 14px 24px -16px rgba(56,45,73,.5)}
+html body .brand{display:flex;align-items:center;gap:10px;font:900 22px/1 var(--head);color:var(--ink);text-decoration:none}
+html body .logo{display:grid;place-items:center;width:44px;height:42px;font-size:22px;color:#fff;background:var(--sun) var(--grain);
+  border-radius:46% 54% 50% 50%/52% 46% 54% 48%;transform:rotate(-6deg);
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -3px 2px rgba(120,80,0,.18),0 3px 0 #D8B24E;text-shadow:0 1px 0 #D8B24E}
+html body header nav a,html body .nav a{font-weight:500;font-size:15px;padding:9px 11px;border-radius:12px;color:var(--ink);text-decoration:none}
+html body header nav a:hover,html body .nav a:hover{background:var(--lav)}
+
+/* кнопки — табличка, проминается */
+html body .btn{display:inline-flex;align-items:center;justify-content:center;border:0;min-height:48px;padding:0 22px;
+  border-radius:18px 21px 17px 22px/20px 17px 22px 18px;background:var(--plum) var(--grain);color:#fff;font:600 16px/1.2 var(--text);text-decoration:none;
+  box-shadow:0 5px 0 var(--plum-edge),inset 0 2px 1px rgba(255,255,255,.22),0 12px 18px -10px rgba(37,28,51,.6);transition:transform .12s steps(2,end),box-shadow .12s steps(2,end)}
+html body .btn:hover{transform:translateY(-1px) rotate(-.4deg)}
+html body .btn:active{transform:translateY(4px) scaleY(.97);box-shadow:0 1px 0 var(--plum-edge),inset 0 3px 4px rgba(0,0,0,.25)}
+
+html body main{padding:30px 0 90px}
+html body .crumbs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:6px 2px;background:none;box-shadow:none;font-size:14px;color:var(--ink-2);margin-bottom:22px}
+html body .crumbs a{color:var(--plum);text-underline-offset:3px;text-decoration-color:var(--lav-d)}
+
+/* первый экран страницы — лавандовая пластина с отпечатком */
+html body main>.hero,html body section.hero{position:relative;background:var(--lav) var(--grain);border-radius:40px 32px 46px 36px/36px 46px 32px 40px;
+  padding:clamp(24px,4vw,46px);margin-bottom:42px;box-shadow:var(--lift)}
+html body main>.hero::after,html body section.hero::after{content:"";position:absolute;right:8%;bottom:10px;width:90px;height:66px;background:var(--thumb);border-radius:50%;pointer-events:none}
+html body .eyebrow{display:inline-block;padding:6px 14px;border-radius:12px 16px 10px 14px;background:var(--sun) var(--grain);color:var(--plum);
+  font-weight:600;font-size:14px;letter-spacing:0;text-transform:none;box-shadow:none;transform:rotate(-1.2deg)}
+html body h1{font-size:clamp(32px,4.6vw,54px);line-height:1.05}
+html body .lead{color:var(--ink-2)}
+/* фото на странице — в рамке-жгуте; портреты остаются настоящими */
+html body .hero img,html body .hero .hero-image,html body .hero .event-photo,html body .hero .archive-photo{
+  border-radius:30px 38px 26px 40px/36px 26px 40px 30px;background:var(--peach) var(--grain);padding:10px;box-shadow:var(--lift);transform:rotate(1deg)}
+html body img[src*="specialists/"]:not([src*="document"]){object-position:50% 16%}
+html body .news-photo-frame::before{display:none}
+
+/* текст — бумажный лист */
+html body .paper,html body article.article{background:var(--paper);border-radius:8px 14px 10px 12px;padding:clamp(24px,4.4vw,48px);
+  box-shadow:0 1px 1px rgba(56,45,73,.1),0 18px 28px -20px rgba(56,45,73,.55)}
+html body .paper h2,html body .article h2{font-size:clamp(23px,2.6vw,30px);margin-top:34px}
+html body .paper ul,html body .article ul,html body .paper ol,html body .article ol{padding-left:22px}
+html body .paper li,html body .article li{margin:6px 0}
+
+/* карточки: записки и фотокарточки, не одинаковые плашки */
+html body .grid{gap:26px}
+html body .card{position:relative;border-radius:4px 8px 6px 10px;padding:30px 24px 24px;background:#FFF1C9;
+  box-shadow:0 1px 1px rgba(56,45,73,.1),0 16px 22px -16px rgba(56,45,73,.5);transform:rotate(-.8deg)}
+html body .card::before{content:"";position:absolute;top:-10px;left:50%;margin-left:-14px;width:28px;height:26px;border-radius:50% 50% 46% 54%;
+  background:var(--peach) var(--grain);box-shadow:inset 0 -3px 2px rgba(0,0,0,.14),0 3px 3px -1px rgba(56,45,73,.4)}
+html body .card:nth-child(3n+2){background:#E3F4EA;transform:rotate(.9deg)}
+html body .card:nth-child(3n+2)::before{background-color:var(--lav-d)}
+html body .card:nth-child(3n){background:#FBE3D8;transform:rotate(-.3deg)}
+html body .card:nth-child(3n)::before{background-color:var(--mint)}
+html body .card .eyebrow{margin-bottom:8px}
+html body .paper .card,html body .paper .grid .card{transform:none}
+
+/* документы — фотокарточки */
+html body .credentials a,html body .document-carousel a{border-radius:6px;background:#fff;box-shadow:0 1px 1px rgba(56,45,73,.15),0 12px 18px -12px rgba(56,45,73,.5);transition:transform .25s steps(3,end)}
+html body .credentials a:nth-child(odd),html body .document-carousel a:nth-child(odd){transform:rotate(-1deg)}
+html body .credentials a:hover,html body .document-carousel a:hover{transform:rotate(0) translateY(-3px)}
+html body .credentials img,html body .document-carousel img{border-radius:3px}
+html body .document-carousel{padding:10px 4px 24px}
+html body .document-carousel::after{background:var(--plum);border-radius:12px}
+html body .fact{background:var(--milk);border-radius:14px}
+
+/* призыв — тёмная пластина */
+html body .cta{background:var(--plum) var(--grain);color:#fff;border-radius:36px 28px 40px 32px/32px 40px 28px 36px;padding:28px 30px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;
+  box-shadow:0 6px 0 var(--plum-edge),0 24px 34px -20px rgba(37,28,51,.8)}
+html body .cta h2{color:#fff;margin:0 0 6px}
+html body .cta p{opacity:.88;margin:0}
+html body .cta .btn{background:var(--sun) var(--grain);color:var(--plum);box-shadow:0 5px 0 #D8B24E,0 12px 18px -10px rgba(0,0,0,.5)}
+
+html body footer{padding:34px 16px 44px;color:var(--ink-2);font-size:14px;text-align:center}
+@media(max-width:720px){
+  html body header nav,html body .nav{display:none}
+  html body main>.hero,html body section.hero{border-radius:30px 26px 34px 28px}
+  html body .card,html body .card:nth-child(n){transform:none}
+}
+@media(prefers-reduced-motion:reduce){html body *{transition:none!important;animation:none!important}}
+/* список специалистов: на телефоне не начинать с крупного безымянного портрета */
+@media(max-width:720px){html body.pg-team .hero img{display:none}}
